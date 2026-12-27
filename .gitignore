@@ -19,3 +19,5 @@ __pycache__/
 # Operating system
 .DS_Store
 Thumbs.db
+# Generated analysis reports
+/reports/
