@@ -8,10 +8,10 @@ IGNORE_DIRS = {
     ".venv",
     ".vscode",
     "__pycache__",
-    "node_modules"
+    ".pytest_cache",
+    "node_modules",
     "reports"
 }
-
 # 文件扩展名与编程语言的映射
 LANGUAGE_MAP = {
     ".py": "Python",
@@ -62,6 +62,10 @@ def analyze_project(project_path: Path) -> dict:
         folder_count += len(dirs)
 
         for file in files:
+
+            if file == ".env" or file.startswith(".env."):
+                continue
+
             file_path = root / file
 
             if file_path.is_symlink() or not file_path.is_file():
