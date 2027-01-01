@@ -86,3 +86,39 @@ def test_empty_project(tmp_path):
     assert result["folder_count"] == 0
     assert result["total_lines"] == 0
     assert result["language_count"] == {}
+def test_file_details_and_private_config(tmp_path):
+    """测试文件详情及敏感配置文件过滤。"""
+
+    (tmp_path / "main.py").write_text(
+        "print(1)\n",
+        encoding="utf-8"
+    )
+
+    (tmp_path / "app.js").write_text(
+        "console.log(1);\n",
+        encoding="utf-8"
+    )
+
+    (tmp_path / ".env").write_text(
+        "DEMO=value",
+        encoding="utf-8"
+    )
+
+    (tmp_path / ".env.local").write_text(
+        "DEMO=value",
+        encoding="utf-8"
+    )
+
+    result = analyze_project(tmp_path)
+
+    files = {
+        file["file_name"]: file
+        for file in result["files"]
+    }
+
+    assert result["file_count"] == len(files) == 2
+
+    assert set(files) == {"main.py", "app.js"}
+
+    assert files["main.py"]["ast_data"] is not None
+    assert files["app.js"]["ast_data"] is None

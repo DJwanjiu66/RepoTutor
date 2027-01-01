@@ -15,10 +15,19 @@ RepoTutor 是一个正在开发中的智能编程学习与模拟面试平台，
 
 ## 当前版本
 
-v0.2.0 — User Management and MySQL Integration
+v0.3.0 — Project Management and Analysis Persistence
 
 ## 已实现功能
+### 项目管理
 
+- 支持用户项目管理与数据隔离
+- 支持项目新增、查询与逻辑删除
+- 支持项目分析报告持久化
+- 支持文件明细及 AST 数据保存
+- 支持历史分析报告查询
+- 支持模糊搜索与分页查询
+- 支持项目扫描次数统计
+- 支持统一命令行交互入口
 ### 项目源码分析
 
 - 项目目录递归扫描
@@ -184,10 +193,7 @@ python main.py
 
 ### 7. 启动用户管理模块
 
-```bash
-python demo_users.py
-```
-
+python -m repotutor.cli
 ## 运行测试
 
 ```bash
@@ -201,7 +207,7 @@ python -m pytest -v
 
 - [x] v0.1.0 项目源码解析与分析报告
 - [x] v0.2.0 MySQL 集成与用户管理
-- [ ] v0.3.0 项目管理与分析结果持久化
+- [x] v0.3.0 项目管理与分析结果持久化
 - [ ] v0.4.0 FastAPI 后端接口
 - [ ] v0.5.0 Vue 3 前端页面
 - [ ] v0.6.0 AI 源码分析与知识点提取

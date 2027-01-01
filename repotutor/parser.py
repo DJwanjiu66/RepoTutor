@@ -51,6 +51,7 @@ def analyze_project(project_path: Path) -> dict:
     line_count = {}
     failed_files = []
     python_files = []
+    file_details = []
 
     for root, dirs, files in project_path.walk():
 
@@ -74,6 +75,17 @@ def analyze_project(project_path: Path) -> dict:
             extension = file_path.suffix.lower() or "无"
 
             file_count += 1
+            # 保存当前文件的基本信息
+            detail = {
+                "file_name": file,
+                "relative_path": file_path.relative_to(project_path).as_posix(),
+                "extension": file_path.suffix.lower() or None,
+                "language": LANGUAGE_MAP.get(extension),
+                "line_count": None,
+                "ast_data": None
+            }
+
+            file_details.append(detail)
 
             # 分析Python源代码
             if extension == ".py":
@@ -84,6 +96,7 @@ def analyze_project(project_path: Path) -> dict:
                 )
 
                 python_files.append(analysis)
+                detail["ast_data"] = analysis
 
             # 统计文件扩展名
             extension_count[extension] = (
@@ -105,7 +118,7 @@ def analyze_project(project_path: Path) -> dict:
                         str(file_path.relative_to(project_path))
                     )
                     continue
-
+                detail["line_count"] = lines
                 total_lines += lines
 
                 line_count[language] = (
@@ -121,5 +134,6 @@ def analyze_project(project_path: Path) -> dict:
         "language_count": language_count,
         "line_count": line_count,
         "failed_files": failed_files,
-        "python_files": python_files
+        "python_files": python_files,
+        "files": file_details
     }
